@@ -1,10 +1,11 @@
 # Tomito vlv documentation
 
-Tomito vlv is a local-first Pomodoro timer for macOS 13 or later.
-
-- [Install and run](getting-started.md)
-- [Use the timer and preferences](using-tomito-vlv.md)
-- [Privacy and sleep prevention](privacy-and-sleep.md)
+- [Use the timer and Preferences](using-tomito-vlv.md)
+- [Privacy, notifications, and sleep](privacy-and-sleep.md)
+- [Performance](performance.md)
+- [Architecture](architecture.md)
 - [Build and package](build-and-package.md)
 - [Release guide](release.md)
 - [SourceForge mirror](sourceforge.md)
+
+To install the app, see the [main page](../README.md#install).

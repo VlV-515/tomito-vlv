@@ -1,43 +1,28 @@
 # Release guide
 
-GitHub Releases are the primary release channel. SourceForge is a separate mirror and is never uploaded by these scripts.
+GitHub Releases come first; [SourceForge](sourceforge.md) mirrors the same files. The scripts only write local files.
 
-## Build and validate assets
+1. Set the version in `package.json`, `Cargo.toml`, and the README. Write `.github/release-notes/vX.Y.Z.md`.
+2. Run the checks in [Build and package](build-and-package.md).
+3. Build the files:
 
-```bash
-./scripts/package-release.sh 1.1.0
-(cd dist && shasum -a 256 -c Tomito-vlv-1.1.0-macos-unsigned.zip.sha256)
-plutil -p "dist/Tomito vlv.app/Contents/Info.plist"
-codesign --verify --deep --strict "dist/Tomito vlv.app"
-```
+   ```bash
+   ./scripts/package-release.sh
+   (cd dist && shasum -a 256 -c Tomito-vlv-2.0.0-macos-arm64-unsigned.zip.sha256)
+   ```
 
-The ZIP and checksum are:
+4. Commit, merge to `main`, and push.
+5. Publish:
 
-- `dist/Tomito-vlv-1.1.0-macos-unsigned.zip`
-- `dist/Tomito-vlv-1.1.0-macos-unsigned.zip.sha256`
+   ```bash
+   gh release create v2.0.0 \
+     dist/Tomito-vlv-2.0.0-macos-arm64-unsigned.zip \
+     dist/Tomito-vlv-2.0.0-macos-arm64-unsigned.zip.sha256 \
+     --title "Tomito vlv 2.0.0" \
+     --notes-file .github/release-notes/v2.0.0.md
+   ```
 
-## Publish GitHub
+6. Mirror it on SourceForge.
+7. Download the ZIP from both sites and check it against the checksum.
 
-After committing and pushing the release commit and tag:
-
-```bash
-gh release create v1.1.0 \
-  dist/Tomito-vlv-1.1.0-macos-unsigned.zip \
-  dist/Tomito-vlv-1.1.0-macos-unsigned.zip.sha256 \
-  --title "Tomito vlv v1.1.0" \
-  --generate-notes
-```
-
-Confirm the result with:
-
-```bash
-gh release view v1.1.0
-```
-
-## Prepare SourceForge mirror
-
-```bash
-./scripts/prepare-sourceforge-release.sh 1.1.0
-```
-
-This creates local-only files in `dist/sourceforge/v1.1.0/`. See [SourceForge mirror](sourceforge.md) for the manual upload list.
+The app is ad-hoc signed, not Developer ID signed, and not notarized.

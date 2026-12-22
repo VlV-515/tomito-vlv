@@ -1,18 +1,5 @@
 # Packaging reference
 
-Use:
+`./scripts/package-app.sh` builds the web page, both binaries, and the bundle, then signs `dist/Tomito vlv.app` ad hoc. It stops if the versions differ or a binary contains paths from the home folder.
 
-```bash
-./scripts/package-app.sh
-```
-
-Output: `dist/Tomito vlv.app`.
-
-The script builds release Swift code, copies `Assets/AppIcon.icns`, copies SwiftPM resource bundles, writes `Info.plist`, then signs ad-hoc by default. Set `CODESIGN_IDENTITY` only when the user explicitly provides an approved signing identity.
-
-Verify:
-
-```bash
-plutil -p "dist/Tomito vlv.app/Contents/Info.plist"
-codesign --verify --deep --strict "dist/Tomito vlv.app"
-```
+`src-tauri/Info.plist` sets the main executable, `Tomito-vlv`, and hides the app from the Dock. See `docs/build-and-package.md` to verify the result.

@@ -1,45 +1,38 @@
 # Build and package
 
-## Development build
+You need macOS 13, Rust 1.88, Node.js 22, or newer, and the Xcode Command Line Tools.
+
+## Check
 
 ```bash
-swift build
+npm ci
+npm run check && npm test
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+./scripts/parity.sh
 ```
 
-## App bundle
+## Look at the interface
+
+```bash
+npm run dev
+```
+
+The page works in a browser with made-up data. Try `/?theme=light&language=spanish&accent=forest#preferences`.
+
+## Make the app
 
 ```bash
 ./scripts/package-app.sh
-open "dist/Tomito vlv.app"
 ```
 
-## Version override
-
-```bash
-APP_VERSION=1.0.1 APP_BUILD=2 ./scripts/package-app.sh
-```
-
-## Verify bundle
+It leaves `dist/Tomito vlv.app`, signed ad hoc. It stops if the versions of `package.json` and `Cargo.toml` differ, or if the binaries contain paths from your home folder.
 
 ```bash
 plutil -p "dist/Tomito vlv.app/Contents/Info.plist"
 codesign --verify --deep --strict "dist/Tomito vlv.app"
 ```
 
-Packaging creates local files only. It does not push Git, publish a GitHub Release, notarize, or upload to SourceForge.
+## Change the icon
 
-## Release assets
-
-Create the ZIP and SHA-256 checksum uploaded to GitHub Releases:
-
-```bash
-./scripts/package-release.sh 1.1.0
-```
-
-Prepare the identical local SourceForge mirror folder without uploading it:
-
-```bash
-./scripts/prepare-sourceforge-release.sh 1.1.0
-```
-
-See [Release guide](release.md) for the full validation and publishing sequence.
+Edit `Support/AppIcon.svg` or `Support/TrayIcon.svg`, then run `./scripts/generate-app-icon.py`.
