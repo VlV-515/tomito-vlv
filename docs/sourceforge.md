@@ -18,7 +18,7 @@ This leaves three files in `dist/sourceforge/v2.0.0/`: the ZIP, its checksum, an
 - **Summary** (70 characters at most): Calm, private Pomodoro timer for macOS, in your menu bar
 - **Description** (1000 characters at most):
 
-> Tomito vlv is a calm Pomodoro timer for macOS. Start a session, focus, and take a break when the ring is empty. The time left and every control are also in the menu bar, so the window can stay closed.
+> Tomito is a calm Pomodoro timer for macOS. Start a session, focus, and take a break when the ring is empty. The time left and every control are also in the menu bar, so the window can stay closed.
 >
 > Set the length of sessions, short breaks, and long breaks, and choose whether each phase starts on its own. Tomito can keep your Mac awake while the timer runs, pause when the Mac sleeps, and hide its window until the phase ends.
 >
@@ -27,6 +27,6 @@ This leaves three files in `dist/sourceforge/v2.0.0/`: the ZIP, its checksum, an
 > Version 2 is written in Rust, with Tauri and Svelte. It needs macOS 13 or newer; the download is for Macs with Apple silicon. The app is ad-hoc signed and not notarized by Apple.
 
 - **Features**: session, short break, and long break timer; controls and time left in the menu bar; keeps the Mac awake while the timer runs; notifications; dark, light, and system themes; English and Spanish; no accounts, analytics, or network
-- **Category**: Time Tracking, or the closest one under Office/Business
+- **Category**: Business » Time Tracking
 - **Icon**: `Support/AppIcon.png`
 - **Screenshots** (6 at most): `timer-dark`, `timer-light`, `break-dark`, `long-break-light`, `preferences-dark`, and `preferences-light`, from `docs/images`
