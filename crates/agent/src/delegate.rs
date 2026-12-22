@@ -33,7 +33,6 @@ define_class!(
         fn did_finish_launching(&self, _: &NSNotification) {
             self.watch_sleep();
             engine::start(self.mtm());
-            windows::show(Page::Timer);
             notifications::prepare(self);
         }
 

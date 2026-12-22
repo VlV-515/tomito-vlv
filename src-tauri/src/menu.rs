@@ -2,7 +2,7 @@
 
 use std::sync::{Mutex, PoisonError};
 
-use tauri::menu::{Menu, MenuBuilder, MenuEvent, MenuItem, SubmenuBuilder};
+use tauri::menu::{MenuBuilder, MenuEvent, MenuItem, SubmenuBuilder};
 use tauri::{AppHandle, Manager, Wry};
 use tomito_core::{decode, text, Action, Page, Text, ToAgent};
 
@@ -12,11 +12,6 @@ use crate::window;
 /// Items that take keys away from the text fields of Preferences.
 #[derive(Default)]
 pub struct TimerKeys(Mutex<Vec<(MenuItem<Wry>, &'static str)>>);
-
-/// The real menu needs the preferences, which are not loaded yet.
-pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
-    Menu::new(app)
-}
 
 /// Writes the menus in the current language.
 pub fn update(app: &AppHandle) {
@@ -72,6 +67,20 @@ fn try_update(app: &AppHandle) -> tauri::Result<()> {
         vec![(skip, skip_keys), (restart, restart_keys)];
     focus_changed(app);
     Ok(())
+}
+
+/// Writes the menus the first time a window opens, once that window is on screen.
+pub fn prepare(app: &AppHandle) {
+    if app.menu().is_some() {
+        return;
+    }
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        let app = handle.clone();
+        // It fails only if the app is closing.
+        let _ = handle.run_on_main_thread(move || update(&app));
+    });
 }
 
 /// ⌘→ and ⌘⌫ also edit text, so they reach the timer only when its window is in front.

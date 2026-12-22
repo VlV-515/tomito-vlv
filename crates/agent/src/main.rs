@@ -17,11 +17,16 @@ mod windows;
 use objc2::runtime::ProtocolObject;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSApplication, NSApplicationActivationPolicy};
+use tomito_core::Page;
 
 fn main() {
     let mtm = MainThreadMarker::new().expect("main runs on the main thread");
     let app = NSApplication::sharedApplication(mtm);
     app.setActivationPolicy(NSApplicationActivationPolicy::Accessory);
+    // The window takes the longest to start, so it goes before the rest, and the timer reaches it
+    // later. It must stay after the lines above: they register this process as the app. If the
+    // other one registers first, opening the app again fails with error -600.
+    windows::show(Page::Timer);
     // The application only keeps a weak reference; this one lives until the app quits.
     let delegate = delegate::Delegate::new(mtm);
     app.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));

@@ -24,7 +24,8 @@ use model::Model;
 fn main() {
     let alone = std::env::args().nth(1).and_then(|name| decode::<Page>(&format!("\"{name}\"")));
     let app = tauri::Builder::default()
-        .menu(menu::build)
+        // The menu takes longer than the window, so it comes right after it.
+        .enable_macos_default_menu(false)
         .on_menu_event(menu::choose)
         .invoke_handler(tauri::generate_handler![
             commands::state,
@@ -40,7 +41,6 @@ fn main() {
         .setup(move |app| {
             app.manage(Model::load());
             app.manage(menu::TimerKeys::default());
-            menu::update(app.handle());
             match alone {
                 Some(page) => window::show(app.handle(), page),
                 None => follow_background_process(app.handle().clone()),

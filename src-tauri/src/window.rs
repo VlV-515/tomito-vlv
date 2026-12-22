@@ -1,5 +1,7 @@
 //! The windows themselves.
 
+use objc2_app_kit::NSWindow;
+use objc2_foundation::NSString;
 use tauri::utils::config::Color;
 use tauri::{
     AppHandle, Emitter, Manager, TitleBarStyle, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
@@ -40,7 +42,8 @@ fn try_show(app: &AppHandle, page: Page) -> tauri::Result<()> {
         .hidden_title(true)
         .always_on_top(settings.is_on(Toggle::KeepWindowFront))
         .theme(window_theme(settings.theme))
-        .background_color(background(settings.theme));
+        .background_color(background(settings.theme))
+        .visible(false);
     let window = if label == TIMER {
         builder.inner_size(440.0, 580.0).min_inner_size(360.0, 500.0).build()?
     } else {
@@ -52,7 +55,21 @@ fn try_show(app: &AppHandle, page: Page) -> tauri::Result<()> {
             menu::focus_changed(&handle);
         }
     });
+    remember_frame(&window, label)?;
+    window.show()?;
+    menu::prepare(app);
     window.set_focus()
+}
+
+/// Puts the window where it was the last time, and lets macOS save every later change.
+fn remember_frame(window: &WebviewWindow, label: &str) -> tauri::Result<()> {
+    let name = NSString::from_str(label);
+    // SAFETY: Tauri returns the NSWindow of this window, which is alive, on the main thread.
+    let window = unsafe { &*window.ns_window()?.cast::<NSWindow>() };
+    // False the first time, when nothing is saved: the window stays in the center.
+    window.setFrameUsingName(&name);
+    window.setFrameAutosaveName(&name);
+    Ok(())
 }
 
 fn title(label: &str, settings: &Settings) -> &'static str {
