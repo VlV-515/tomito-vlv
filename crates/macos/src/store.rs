@@ -89,6 +89,12 @@ impl Store {
     }
 }
 
+/// Whether macOS uses its dark appearance.
+pub fn system_is_dark() -> bool {
+    // The key only exists in the dark appearance, also while it changes with the time of day.
+    Store::standard().string("AppleInterfaceStyle", |s| Some(s == "Dark")).unwrap_or(false)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

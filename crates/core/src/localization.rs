@@ -118,7 +118,7 @@ texts! {
     CloseWindow "closeWindow": "Close Window", "Cerrar ventana";
     Ready "ready": "Ready to start", "Listo para iniciar";
     Paused "paused": "Paused", "En pausa";
-    EndsAt "endsAt": "Ends at", "Termina a las";
+    Running "running": "In progress", "En curso";
     KeepAwakeHint "keepAwakeHint": "The display also stays on. Nothing changes while the timer is paused.", "La pantalla también queda encendida. En pausa no cambia nada.";
     Tagline "tagline": "A calmer Pomodoro timer for macOS.", "Un temporizador Pomodoro más tranquilo para macOS.";
     Promise "promise": "Made for focused work. Private by design.", "Hecho para concentrarse. Privado por diseño.";
