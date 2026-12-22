@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232b3b"/>
+      <stop offset="1" stop-color="#0b0e14"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6680"/>
+      <stop offset="1" stop-color="#1a2130"/>
+    </linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="306" x2="0" y2="834">
+      <stop offset="0" stop-color="#ff8d95"/>
+      <stop offset="1" stop-color="#e65a67"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="530">
+      <stop offset="0" stop-color="#ffd37a"/>
+      <stop offset="1" stop-color="#e0a234"/>
+    </linearGradient>
+    <linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="164" x2="0" y2="306">
+      <stop offset="0" stop-color="#9be87f"/>
+      <stop offset="1" stop-color="#69c44c"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="530">
+      <stop offset="0" stop-color="#94ccff"/>
+      <stop offset="1" stop-color="#55a3f0"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS icon grid: an 824 px tile inside 1024 px -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#edge)"/>
+  <rect x="105" y="105" width="814" height="814" rx="181" fill="url(#base)"/>
+  <!-- the session: a tomato that is also the face of a clock -->
+  <path d="M492 570V338A232 232 0 1 0 724 570Z" fill="url(#red)" stroke="url(#red)" stroke-width="64" stroke-linejoin="round"/>
+  <!-- the breaks: the slice you take out of it -->
+  <path d="M572 490V286A204 204 0 0 1 748.700 388Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="52" stroke-linejoin="round"/>
+  <path d="M664 498L790 425.300A232 232 0 0 1 800 498Z" fill="url(#blue)" stroke="url(#blue)" stroke-width="40" stroke-linejoin="round"/>
+  <!-- the leaves -->
+  <path d="M478 288C466 196 392 154 286 164C292 250 372 310 478 288Z" fill="url(#green)"/>
+</svg>

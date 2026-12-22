@@ -1,0 +1,21 @@
+[package]
+name = "tomito-vlv"
+description = "Pomodoro timer for macOS: the process that keeps the time"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "Tomito-vlv"
+path = "src/main.rs"
+
+[dependencies]
+tomito-core = { path = "../core" }
+tomito-macos = { path = "../macos" }
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-user-notifications = "0.3"
