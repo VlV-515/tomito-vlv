@@ -82,7 +82,7 @@ The app is left in `dist/Tomito vlv.app`.
 
 ## Performance
 
-With its window closed, the app is one small native process. The window runs apart, so closing it gives all its memory back. [See the measurements](docs/performance.md), including what got heavier since the Swift version.
+With its window closed, the app is one small native process that uses about 14 MB, instead of 35 MB in version 1. The window runs apart, so closing it gives all its memory back. [See the measurements](docs/performance.md), including what got heavier since the Swift version.
 
 ## What it does not do
 
